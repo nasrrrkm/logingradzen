@@ -1,0 +1,80 @@
+﻿@page "/"
+@using logingrazgen.Models
+@using logingrazgen.Services
+@inject IAuthService AuthService
+@inject NavigationManager Nav
+@using Radzen
+@using Radzen.Blazor
+@rendermode InteractiveServer
+
+<div class="login-background">
+    <div class="login-card">
+        <h2 class="login-title">🔐 Welcome Back</h2>
+        <p style="color:gray; margin-bottom:25px;">Please sign in to continue</p>
+
+        @if (!string.IsNullOrEmpty(StatusMessage))
+        {
+            <div class="@MessageCss text-center" style="padding:8px; border-radius:8px; margin-bottom:15px;">
+                @StatusMessage
+            </div>
+        }
+
+        @if (!_showOtp)
+        {
+            <RadzenTemplateForm TItem="object" Data="@_loginModel" Submit="@OnLogin">
+                <RadzenTextBox @bind-Value="@_loginModel.Username" Placeholder="Username" Style="width:100%; margin-bottom:15px;" />
+                <RadzenPassword @bind-Value="@_loginModel.Password" Placeholder="Password" Style="width:100%; margin-bottom:15px;" />
+                <RadzenButton ButtonType="ButtonType.Submit" Text="Login"
+                              Style="width:100%; background:#0078D7; color:white; border:none; border-radius:8px; font-weight:bold;" />
+            </RadzenTemplateForm>
+        }
+        else
+        {
+            <RadzenTemplateForm TItem="object" Data="@_otpModel" Submit="@OnVerifyOtp">
+                <RadzenTextBox @bind-Value="@_otpModel.Otp" Placeholder="Enter OTP" Style="width:100%; margin-bottom:15px;" />
+                <RadzenButton ButtonType="ButtonType.Submit" Text="Verify OTP"
+                              Style="width:100%; background:#28a745; color:white; border:none; border-radius:8px; font-weight:bold;" />
+            </RadzenTemplateForm>
+        }
+
+    </div>
+</div>
+
+@code {
+    private LoginModel _loginModel = new();
+    private OtpModel _otpModel = new();
+    private bool _showOtp = false;
+    private string _currentUsername = "";
+    private string? StatusMessage;
+    private string MessageCss = "";
+
+    private async Task OnLogin()
+    {
+        var (success, message, requiresOtp) = await AuthService.LoginAsync(_loginModel.Username, _loginModel.Password);
+        _currentUsername = _loginModel.Username;
+
+        StatusMessage = message;
+        MessageCss = success ? "alert alert-success" : "alert alert-danger";
+
+        if (success && requiresOtp)
+        {
+            _showOtp = true;
+        }
+        else if (success)
+        {
+            Nav.NavigateTo("/home");
+        }
+    }
+
+    private async Task OnVerifyOtp()
+    {
+        var (success, message) = await AuthService.VerifyOtpAsync(_currentUsername, _otpModel.Otp);
+        StatusMessage = message;
+        MessageCss = success ? "alert alert-success" : "alert alert-danger";
+
+        if (success)
+        {
+            Nav.NavigateTo("/home");
+        }
+    }
+}

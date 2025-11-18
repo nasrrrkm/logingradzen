@@ -1,0 +1,20 @@
+﻿@inherits LayoutComponentBase
+@using Radzen
+@using Radzen.Blazor
+<RadzenComponents @rendermode="InteractiveServer" />
+
+<div class="page">
+    @Body
+</div>
+
+
+<div id="blazor-error-ui">
+    An unhandled error has occurred.
+    <a href="" class="reload">Reload</a>
+    <a class="dismiss">×</a>
+</div>
+<RadzenComponents />
+<RadzenDialog />
+<RadzenNotification />
+<RadzenContextMenu />
+<RadzenTooltip />

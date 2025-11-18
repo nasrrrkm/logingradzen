@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+
+    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="logingrazgen.styles.css" />
+
+    <!-- ✅ أضف هنا رابط الثيم -->
+    <link href="_content/Radzen.Blazor/css/material-base.css" rel="stylesheet" />
+
+    <!-- ✅ سكربت Radzen -->
+    <script src="_content/Radzen.Blazor/Radzen.Blazor.js"></script>
+</head>
+
+<body>
+    <Routes />
+    <HeadOutlet @rendermode="InteractiveServer" />
+
+    <!-- ✅ إضافة الثيم -->
+    <RadzenTheme Theme="material" />
+
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>

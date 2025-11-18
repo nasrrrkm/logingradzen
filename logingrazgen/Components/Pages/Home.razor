@@ -1,0 +1,38 @@
+﻿@page "/home"
+@using logingrazgen.Services
+@inject NavigationManager Nav
+@inject IAuthService AuthService
+@inject DialogService DialogService
+@rendermode InteractiveServer
+
+<div class="container text-center mt-5">
+    <h2>Welcome to Home Page 🎉</h2>
+
+    <RadzenButton Text="Logout"
+                  Click="@Logout"
+                  ButtonStyle="ButtonStyle.Danger"
+                  Style="margin-top:20px; width:150px;" />
+</div>
+
+@code {
+    private async Task Logout()
+    {
+        // 🔹 نافذة تأكيد باستخدام DialogService
+        var confirmed = await DialogService.Confirm(
+            "Are you sure you want to logout?",
+            "Logout Confirmation",
+            new ConfirmOptions()
+            {
+                OkButtonText = "Yes",
+                CancelButtonText = "No",
+                ShowClose = false
+            }
+        );
+
+        if (confirmed == true)
+        {
+            await AuthService.LogoutAsync();
+            Nav.NavigateTo("/", forceLoad: true);
+        }
+    }
+}
